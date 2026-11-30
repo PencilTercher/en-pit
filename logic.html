@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>運営者・予想ロジック｜AI競馬予想 えんぴつ先生</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background-color: #0b1310;
+      color: #e2e8f0;
+      font-family: 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif;
+    }
+    .turf-card {
+      background: linear-gradient(145deg, #121f1a 0%, #0d1713 100%);
+      border: 1px solid #1f362d;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ヘッダー -->
+  <header class="border-b border-[#1f362d] bg-[#09100d]/95 sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-3 sm:px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <a href="index.html" class="flex items-center gap-2.5">
+        <span class="text-xl">✏️</span>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold text-white leading-tight">AI競馬予想 えんぴつ先生</h1>
+          <p class="text-[11px] text-emerald-400">運営者・予想ロジックについて</p>
+        </div>
+      </a>
+
+      <nav class="flex flex-wrap items-center gap-1.5 text-xs">
+        <a href="index.html" class="px-3 py-1.5 rounded-lg bg-[#14241e] text-slate-200 hover:bg-[#1b3028] transition">
+          🏇 予想・出走表
+        </a>
+        <a href="logic.html" class="px-3 py-1.5 rounded-lg bg-emerald-500 text-[#062118] font-bold">
+          📘 運営者・ロジック
+        </a>
+        <a href="contact.html" class="px-3 py-1.5 rounded-lg bg-[#14241e] text-slate-200 hover:bg-[#1b3028] transition">
+          ✉️ お問い合わせ
+        </a>
+        <a href="privacy.html" class="px-3 py-1.5 rounded-lg bg-[#14241e] text-slate-200 hover:bg-[#1b3028] transition">
+          🛡️ プライバシーポリシー
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- メイン -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-4 py-6 space-y-5">
+    <section class="turf-card rounded-xl p-5 sm:p-6 space-y-4">
+      <h2 class="text-base sm:text-lg font-bold text-white border-b border-[#1f362d] pb-3">
+        📘 運営者・予想ロジックについて
+      </h2>
+
+      <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+        <strong class="text-emerald-400">えんぴつ先生AI</strong>は、重賞（G1〜G3）はもちろん、競馬場・芝／ダート・距離・レース名・出走馬を自由に設定した任意レースでも、<strong>AIスコア</strong>と<strong>期待値（EV）</strong>、そして<strong>予想印（◎・○・▲・△・☆）</strong>を算出・比較できる予想サポートツールです。
+      </p>
+
+      <div class="bg-[#080e0c] border border-[#1f362d] rounded-lg p-4 space-y-2">
+        <h3 class="text-sm font-bold text-amber-400">予想印・スコア・期待値（EV）の考え方</h3>
+        <ul class="list-disc list-inside space-y-1.5 text-xs sm:text-sm text-slate-300">
+          <li><strong>予想印（◎・○・▲・△・☆）：</strong> スコア上位に◎・○・▲・△を振りつつ、4位以下で最も期待値（EV）が高い注目穴馬1頭に☆を付与します。</li>
+          <li><strong>コース・距離・馬場・ペース適性：</strong> 芝／ダートの違い、距離帯、馬場状態（良／稍重／重／不良）、想定ペースと各馬の脚質・評価の噛み合い具合を数値化します。</li>
+          <li><strong>オールクリア＆全項目編集：</strong> 「オールクリア」でまっさらな状態にし、レース名・競馬場・芝ダート・距離・馬番・馬名・鞍上・オッズを自由に書き換えて検証できます。</li>
+        </ul>
+      </div>
+
+      <div class="bg-[#080e0c] border border-[#1f362d] rounded-lg p-4 space-y-1.5">
+        <h3 class="text-sm font-bold text-sky-400">免責事項</h3>
+        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+          本サイトで提供する印・スコア・期待値・展望コメントは情報提供および分析補助を目的としており、馬券の的中や利益を保証するものではありません。馬券の購入は必ずご自身の判断と責任においてお楽しみください。
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- フッター -->
+  <footer class="border-t border-[#1f362d] bg-[#080e0c] py-4 px-3 sm:px-4 text-xs text-slate-400">
+    <div class="max-w-5xl mx-auto flex flex-wrap justify-between items-center gap-2">
+      <span>&copy; 2026 AI競馬予想 えんぴつ先生 All Rights Reserved.</span>
+      <div class="flex flex-wrap gap-3">
+        <a href="index.html" class="hover:text-white">予想・出走表</a>
+        <a href="logic.html" class="hover:text-white">運営者・ロジック</a>
+        <a href="contact.html" class="hover:text-white">お問い合わせ</a>
+        <a href="privacy.html" class="hover:text-white">プライバシーポリシー</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
