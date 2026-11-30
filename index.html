@@ -177,7 +177,7 @@
         <!-- 1行・複数行テキスト一括追加 -->
         <div class="bg-[#080e0c] border border-[#1f362d] rounded-lg p-3 space-y-2">
           <div class="flex flex-wrap justify-between items-center gap-2">
-            <label class="text-xs font-bold text-emerald-300">📋 テキスト貼り付けで出走馬を追加（1行＝1頭）</label>
+            <label class="text-xs font-bold text-emerald-300">📋 テキスト貼り付け（1行＝馬番/馬名/脚質/鞍上/オッズ）</label>
             <div class="flex items-center gap-2">
               <button type="button" onclick="importHorsesFromPaste(false)" class="bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-bold px-3 py-1 rounded cursor-pointer">
                 ＋ 現在の表に追加
@@ -187,7 +187,7 @@
               </button>
             </div>
           </div>
-          <textarea id="bulkHorsePasteInput" rows="2" placeholder="例：馬番：1番／馬名：ヘデントール／脚質：追／評価：◯／騎手：マーカンド／オッズ：16.7／メモ：京都大賞典5着は0.3秒差・上がり34.2秒で悪くない内容。" class="w-full rounded p-2 text-xs"></textarea>
+          <textarea id="bulkHorsePasteInput" rows="2" placeholder="例：1/ヘデントール/追/マーカンド/16.7" class="w-full rounded p-2 text-xs font-mono"></textarea>
         </div>
 
         <div id="raceMetaBanner" class="text-xs text-slate-300 bg-[#080e0c] border border-[#1f362d] rounded-lg px-3.5 py-2.5 flex flex-wrap justify-between items-center gap-2">
@@ -348,28 +348,29 @@
           if (m) kv[m[1]] = m[2].trim();
         });
 
-        const rawNum = toHalfWidth(kv['馬番'] || '').replace(/番/g, '').trim();
-        const num = parsePositiveInt(rawNum, fallbackIdx + 1);
+        const num = parsePositiveInt(toHalfWidth(kv['馬番'] || '').replace(/番/g, '').trim(), fallbackIdx + 1);
         const name = kv['馬名'] || `馬${fallbackIdx + 1}`;
         const style = normalizeStyle(kv['脚質'] || '差し');
-        const fit = normalizeFit(kv['評価'] || 'B');
         const jockey = kv['騎手'] || kv['鞍上'] || '';
         const odds = parsePositiveFloat(kv['オッズ'] || '', 10.0);
+        const fit = normalizeFit(kv['評価'] || 'B');
         const memo = kv['メモ'] || '';
 
-        return { num, name, style, fit, jockey, odds, memo };
+        return { num, name, style, jockey, odds, fit, memo };
       }
 
+      // 5項目順：馬番 / 馬名 / 脚質 / 鞍上 / オッズ
       const cols = cleanLine.split(/[／/\t,]+/).map(c => c.trim());
       if (cols.length >= 2) {
         const num = parsePositiveInt(cols[0], fallbackIdx + 1);
         const name = cols[1] || `馬${fallbackIdx + 1}`;
         const style = normalizeStyle(cols[2] || '差し');
-        const fit = normalizeFit(cols[3] || 'B');
-        const jockey = cols[4] || '';
-        const odds = parsePositiveFloat(cols[5] || '', 10.0);
+        const jockey = cols[3] || '';
+        const odds = parsePositiveFloat(cols[4] || '', 10.0);
+        const fit = cols[5] ? normalizeFit(cols[5]) : 'B';
         const memo = cols.slice(6).join('／');
-        return { num, name, style, fit, jockey, odds, memo };
+
+        return { num, name, style, jockey, odds, fit, memo };
       }
 
       return null;
@@ -390,7 +391,7 @@
         .filter(Boolean);
 
       if (parsedList.length === 0) {
-        alert('読み取れる出走馬データがありませんでした。「馬番：1番／馬名：ヘデントール／…」などの形式で入力してください。');
+        alert('読み取れる出走馬データがありませんでした。「1/ヘデントール/追/マーカンド/16.7」のような形式で入力してください。');
         return;
       }
 
